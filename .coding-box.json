@@ -1,6 +1,10 @@
 {
   "stack": "node",
   "instance": "standard-4",
+  "lockfiles": [
+    "package.json",
+    "package-lock.json"
+  ],
   "setup": [
     "npm ci --ignore-scripts"
   ],

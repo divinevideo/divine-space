@@ -30,4 +30,5 @@ While iterating, narrow to the affected test file (`vitest run path/to/file.test
 ## Protected Files and Change Boundaries
 
 - Never edit protected config or lockfile files (`package.json`, `package-lock.json`, `eslint.config.js`, `tsconfig.json`, `vite.config.ts`) to weaken or silence a check; explain any necessary edit in the pull request summary.
+- `package.json` and `package-lock.json` are the install inputs. Without registry access, which is the default, a run that edits either one has every check skipped and stops without a pull request. `npm install <package>`, which `AGENTS.md` suggests for fonts, fails offline; describe the needed change in the summary instead.
 - Adding new unit or regression test files under `src/` is encouraged and does not trigger the Oracle Wall modification warning.
