@@ -20,6 +20,11 @@
       "timeoutMs": 180000
     },
     {
+      "name": "build",
+      "command": "vite build -l error",
+      "timeoutMs": 180000
+    },
+    {
       "name": "unit",
       "command": "vitest run --reporter=dot --silent",
       "kind": "unit",
@@ -41,7 +46,7 @@
         "vitest.workspace.*",
         "vitest.projects.*"
       ],
-      "description": "React/Vite app layout, offline tsc/eslint/vitest checks, and protected configs for divine-space."
+      "description": "React/Vite app layout, offline tsc/eslint/vite/vitest checks, and protected configs for divine-space."
     }
   ],
   "protectedTestPaths": [
