@@ -1,0 +1,42 @@
+{
+  "stack": "node",
+  "instance": "standard-4",
+  "setup": [
+    "npm ci --ignore-scripts"
+  ],
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": "tsc --noEmit",
+      "timeoutMs": 180000
+    },
+    {
+      "name": "lint",
+      "command": "eslint",
+      "timeoutMs": 180000
+    },
+    {
+      "name": "unit",
+      "command": "vitest run --reporter=dot",
+      "kind": "unit",
+      "timeoutMs": 300000
+    }
+  ],
+  "rules": [
+    {
+      "path": ".coding-box/rules.md",
+      "paths": [
+        "src/**",
+        "eslint-rules/**"
+      ],
+      "description": "React/Vite app layout, offline tsc/eslint/vitest checks, and protected configs for divine-space."
+    }
+  ],
+  "protectedTestPaths": [
+    "package.json",
+    "package-lock.json",
+    "eslint.config.js",
+    "tsconfig.json",
+    "vite.config.ts"
+  ]
+}
