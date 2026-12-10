@@ -46,9 +46,13 @@
         "vitest.workspace.*",
         "vitest.projects.*",
         "postcss.config.*",
-        ".postcssrc*"
+        ".postcssrc*",
+        "compute-js/**",
+        "public/**",
+        "index.html",
+        "tailwind.config.*"
       ],
-      "description": "React/Vite app layout, offline tsc/eslint/vite/vitest checks, and protected configs for divine-space."
+      "description": "Read first: never run npm test, npm run build or npm run dev; npm i rewrites package-lock.json and the run stops. Run tools from ./node_modules/.bin. Also: layout, the four offline checks, protected files."
     }
   ],
   "protectedTestPaths": [
