@@ -30,6 +30,4 @@ While iterating, narrow to the affected test file (`vitest run path/to/file.test
 ## Protected Files and Change Boundaries
 
 - Never edit protected config or lockfile files (`package.json`, `package-lock.json`, `eslint.config.js`, `tsconfig.json`, `vite.config.ts`) to weaken or silence a check; explain any necessary edit in the pull request summary.
-- Adding new unit or regression test files under `src/` is encouraged and is not blocked by `protectedTestPaths`.
-- Keep changes scoped to the issue and avoid editing `.github/workflows/**` or `.coding-box.json` unless explicitly requested.
-- Follow Conventional Commit titles (`feat:`, `fix:`, `chore:`, `refactor:`, `test:`, `docs:`) because `.github/workflows/semantic_pr.yml` enforces semantic pull request titles in CI.
+- Adding new unit or regression test files under `src/` is encouraged and does not trigger the Oracle Wall modification warning.
