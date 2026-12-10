@@ -6,29 +6,29 @@
 
 - `src/`: React application components, hooks, Nostr integration, and Vitest unit tests.
 - `eslint-rules/`: custom project ESLint rules wired through `eslint.config.js`.
-- `compute-js/`: edge hosting configuration.
+- `compute-js/`: the Fastly Compute edge service that serves the app in production (`compute-js/src/index.js` handles SPA routing, subdomains, NIP-05, and name registration). It has its own `package.json`; `lint` parses its JavaScript, but no declared check type-checks or tests it.
 - `public/`: static assets.
 
 ## Toolchain and Offline Environment
 
-- Node.js 24 with npm (`package-lock.json`).
+- Coding-Box runs Node.js 24 with npm (`package-lock.json`). CI and deploy run Node.js 22, so do not use runtime APIs newer than Node.js 22.
 - Phase-1 baseline seeding runs `npm ci --ignore-scripts` and freezes the dependency workspace for Phase-2 offline execution.
-- Phase-2 coder turns and declared checks run completely offline (`enableInternet: false`) as unprivileged Linux users (`checker` UID 1002) over disposable hardlink workspaces so Vitest/Vite cache writes under `node_modules/.vite` succeed cleanly.
-- Never invoke `npm test`, `npm run build`, or `npm run dev` inside Coding-Box checks because those scripts prepend `npm i --silent`, which requires network access.
-- Run the individual offline commands directly from `node_modules/.bin` on `PATH`: `tsc --noEmit`, `eslint`, and `vitest run --reporter=dot`.
+- Phase-2 coder turns and declared checks run without direct network access (`enableInternet: false`) as unprivileged Linux users (coder turns as UID 1000, declared checks as `checker`, UID 1002) over disposable hardlink workspaces so Vitest/Vite cache writes under `node_modules/.vite` succeed cleanly.
+- Never run `npm test`, `npm run build`, or `npm run dev`, even though `AGENTS.md` says to always run the test script. Each starts with `npm i --silent`, which succeeds offline and rewrites the tracked `package-lock.json`; a changed lockfile makes validation skip every check, and the run stops without a pull request.
+- `node_modules/.bin` is on `PATH` only for declared checks. In your own shell, run the tools by path: `./node_modules/.bin/tsc --noEmit`, `./node_modules/.bin/eslint`, and `./node_modules/.bin/vitest run --reporter=dot`.
 
 ## Verification Order and Fail-Fast Expectations
 
-Declared checks run in fastest-first order and stop at the first failure:
+Declared checks run in this order and stop at the first failure:
 
-1. `typecheck`: `tsc --noEmit` verifies TypeScript types across the project.
+1. `typecheck`: `tsc --noEmit` type-checks `src/`, the only path `tsconfig.json` includes.
 2. `lint`: `eslint` enforces ESLint and custom `eslint-rules/` without mutating files.
 3. `unit`: `vitest run --reporter=dot` executes the Vitest suite offline.
 
-While iterating, narrow to the affected test file (`vitest run path/to/file.test.ts`), then run all three declared checks before finishing.
+While iterating, narrow to the affected test file (`./node_modules/.bin/vitest run path/to/file.test.ts`), then run all three declared checks before finishing.
 
 ## Protected Files and Change Boundaries
 
 - Never edit protected config or lockfile files (`package.json`, `package-lock.json`, `eslint.config.js`, `tsconfig.json`, `vite.config.ts`) to weaken or silence a check; explain any necessary edit in the pull request summary.
 - `package.json` and `package-lock.json` are the install inputs. Without registry access, which is the default, a run that edits either one has every check skipped and stops without a pull request. `npm install <package>`, which `AGENTS.md` suggests for fonts, fails offline; describe the needed change in the summary instead.
-- Adding new unit or regression test files under `src/` is encouraged and does not trigger the Oracle Wall modification warning.
+- Adding new unit or regression test files under `src/` is encouraged, despite the `AGENTS.md` rule against unrequested tests, and does not trigger the Oracle Wall modification warning. For a bug fix, write the test against the API the base commit already has, so it fails there because of the bug rather than a missing import.
