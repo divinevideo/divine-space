@@ -22,7 +22,7 @@
 Declared checks run in this order and stop at the first failure:
 
 1. `typecheck`: `tsc --noEmit` type-checks `src/`, the only path `tsconfig.json` includes.
-2. `lint`: `eslint` enforces ESLint and custom `eslint-rules/` without mutating files.
+2. `lint`: `eslint --quiet && eslint` enforces ESLint and custom `eslint-rules/` without mutating files. The first pass prints errors without the existing warnings; the second, unchanged run decides pass or fail, and only it reports an unused `eslint-disable` directive for a warning-level rule.
 3. `unit`: `vitest run --reporter=dot --silent` executes the Vitest suite offline.
 
 While iterating, narrow to the affected test file (`./node_modules/.bin/vitest run path/to/file.test.ts`), then run all three declared checks before finishing.

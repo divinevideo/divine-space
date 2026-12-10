@@ -16,7 +16,7 @@
     },
     {
       "name": "lint",
-      "command": "eslint",
+      "command": "eslint --quiet && eslint",
       "timeoutMs": 180000
     },
     {
