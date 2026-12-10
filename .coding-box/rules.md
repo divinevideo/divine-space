@@ -30,6 +30,6 @@ While iterating, narrow to the affected test file (`./node_modules/.bin/vitest r
 
 ## Protected Files and Change Boundaries
 
-- Never edit protected test, helper, or config files, or add a config file that Vitest would load in place of `vite.config.ts`, to weaken or silence a check; explain any necessary edit in the pull request summary.
+- Never edit protected test, helper, or config files, or add a config file that Vite, Vitest, or PostCSS would load in place of an existing one, to weaken or silence a check; explain any necessary edit in the pull request summary.
 - `package.json` and `package-lock.json` are the install inputs. Without registry access, which is the default, a run that edits either one has every check skipped and stops without a pull request. `npm install <package>`, which `AGENTS.md` suggests for fonts, fails offline; describe the needed change in the summary instead.
 - Adding new unit or regression test files under `src/` is encouraged, despite the `AGENTS.md` rule against unrequested tests, and does not trigger the Oracle Wall modification warning. For a bug fix, write the test against the API the base commit already has, so it fails there because of the bug rather than a missing import.

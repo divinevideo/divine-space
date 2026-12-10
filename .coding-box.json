@@ -41,10 +41,12 @@
         "package-lock.json",
         "eslint.config.js",
         "tsconfig.json",
-        "vite.config.ts",
+        "vite.config.*",
         "vitest.config.*",
         "vitest.workspace.*",
-        "vitest.projects.*"
+        "vitest.projects.*",
+        "postcss.config.*",
+        ".postcssrc*"
       ],
       "description": "React/Vite app layout, offline tsc/eslint/vite/vitest checks, and protected configs for divine-space."
     }
@@ -55,10 +57,12 @@
     "eslint.config.js",
     "eslint-rules/*.js",
     "tsconfig.json",
-    "vite.config.ts",
+    "vite.config.*",
     "vitest.config.*",
     "vitest.workspace.*",
     "vitest.projects.*",
+    "postcss.config.*",
+    ".postcssrc*",
     "src/test/setup.ts",
     "src/test/TestApp.tsx",
     "src/**/*.test.ts",
