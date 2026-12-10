@@ -21,7 +21,7 @@
     },
     {
       "name": "unit",
-      "command": "vitest run --reporter=dot",
+      "command": "vitest run --reporter=dot --silent",
       "kind": "unit",
       "timeoutMs": 300000
     }
