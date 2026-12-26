@@ -115,6 +115,19 @@ describe('the NRelay1 seam AuthRetryRelay depends on', () => {
     expect(relay.subscriptions).toHaveLength(0);
   });
 
+  it('forgets an auth-required subscription on CLOSED even when opts.auth is set', () => {
+    // Production always sets `auth`. If `NRelay1` retried auth-required
+    // refusals itself, the refusal `AuthRetryRelay` delivers when AUTH never
+    // completes would be swallowed and the caller's read would never end.
+    const relay = makeRelay({ auth: () => new Promise<NostrEvent>(() => {}) });
+    relay.emit(['REQ', 'sub-1', { kinds: [1059] }]);
+    relay.deliver(['AUTH', 'challenge-abc']);
+
+    relay.deliver(['CLOSED', 'sub-1', 'auth-required: we only serve gift wraps to their recipient']);
+
+    expect(relay.subscriptions).toHaveLength(0);
+  });
+
   it('answers an AUTH challenge via opts.auth and sends the result back through `send`', async () => {
     const signed = { id: 'signed-auth-event' } as NostrEvent;
     const auth = vi.fn().mockResolvedValue(signed);
