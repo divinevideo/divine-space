@@ -14,12 +14,21 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # 2.x is a deprecated stub: react-grid-layout 2.x ships its own types.
+      - dependency-name: "@types/react-grid-layout"
+        versions: [">=2"]
     groups:
       minor-and-patch:
         applies-to: version-updates
         update-types:
           - "minor"
           - "patch"
+        # 0.x minors of these are breaking for us: @nostrify/react 0.6 renders
+        # nothing until logins load, and @nostrify/nostrify 0.55 retries
+        # auth-required CLOSED itself, which conflicts with AuthRetryRelay.
+        # Upgrade them deliberately in their own PR.
+        exclude-patterns:
+          - "@nostrify/*"
 
   - package-ecosystem: "npm"
     directory: "/compute-js"
